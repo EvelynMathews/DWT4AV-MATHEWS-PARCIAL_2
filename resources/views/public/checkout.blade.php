@@ -15,10 +15,10 @@
                         <div class="row g-3 align-items-start mb-4 pb-3 border-bottom">
                             <div class="col-12 col-sm-5 col-md-4">
                                 @if($item->product && $item->product->images->isNotEmpty())
-                                    <img class="img-fluid chk-img" src="{{ asset('storage/' . $item->product->images->first()->image_path) }}"
+                                    <img class="img-fluid chk-img" src="{{ asset('storage/' . $item->product->images->first()->image_url) }}"
                                         alt="{{ $item->product->name }}">
                                 @else
-                                    <img class="img-fluid chk-img" src="{{ asset('assets/imgs/placeholder.webp') }}"
+                                    <img class="img-fluid chk-img" src="{{ asset('storage/imgs/fallback.webp') }}"
                                         alt="Imagen no disponible">
                                 @endif
                             </div>
@@ -64,7 +64,8 @@
                 <div class="card shadow-sm checkout-form-card">
                     <div class="card-body">
                         <h2 class="custom-h2 mb-4">Dirección de envío</h2>
-                        <form id="checkoutForm" novalidate>
+                        <form id="checkoutForm" action="{{ route('checkout.store') }}" method="POST" novalidate>
+                            @csrf
                             <div class="row g-3">
                                 <div class="col-12">
                                     <label for="address" class="form-label">Dirección</label>
@@ -84,7 +85,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <label for="comunidadAutonoma" class="form-label">Comunidad Autónoma</label>
-                                    <select class="form-select" id="comunidadAutonoma" name="comunidadAutonoma">
+                                    <select class="form-select" id="comunidadAutonoma" name="comunidadAutonoma" required>
                                         <option value="">Seleccionar comunidad...</option>
                                         <option value="andalucia">Andalucía</option>
                                         <option value="aragon">Aragón</option>
@@ -137,7 +138,7 @@
 
                             <div class="d-grid gap-2 d-sm-flex mt-3 checkout-actions">
                                 <button id="payButton" class="custom-btn btn-primary-custom btn-small w-100 w-sm-auto"
-                                    type="button">Pagar</button>
+                                    type="submit">Pagar</button>
                                 <a class="custom-btn btn-outline-custom btn-small w-100 w-sm-auto" href="{{ route('home') }}">Seguir
                                     comprando</a>
                             </div>

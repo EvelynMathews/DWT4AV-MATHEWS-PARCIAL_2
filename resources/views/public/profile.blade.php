@@ -146,18 +146,18 @@
                           <div class="row g-2 align-items-start mb-2 pb-2 border-bottom">
                             <div class="col-3">
                               @if($item->product && $item->product->images->isNotEmpty())
-                                <img class="img-fluid" src="{{ asset('storage/' . $item->product->images->first()->image_path) }}"
+                                <img class="img-fluid" src="{{ asset('storage/' . $item->product->images->first()->image_url) }}"
                                   alt="{{ $item->product->name }}">
                               @else
-                                <img class="img-fluid" src="{{ asset('assets/imgs/placeholder.webp') }}"
+                                <img class="img-fluid" src="{{ asset('storage/imgs/fallback.webp') }}"
                                   alt="Imagen no disponible">
                               @endif
                             </div>
                             <div class="col-9">
-                              <div class="small text-muted mb-1">SKU: {{ $item->product->sku ?? 'N/A' }}</div>
-                              <h6 class="mb-1">{{ $item->product->name ?? 'Producto no disponible' }}</h6>
+                              <div class="small text-muted mb-1">SKU: {{ $item->sku }}</div>
+                              <h6 class="mb-1">{{ $item->name }}</h6>
                               <div class="small mb-1">
-                                <span>€{{ number_format($item->price, 2, ',', '.') }}</span> × {{ $item->quantity }}
+                                <span>€{{ number_format($item->unit_price, 2, ',', '.') }}</span> × {{ $item->quantity }}
                               </div>
                             </div>
                           </div>
@@ -199,5 +199,54 @@
         </div>
       </div>
     </section>
+
+    <!-- Modal de compra exitosa -->
+    @if(session('order_created'))
+    <div class="modal fade" id="successPurchaseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bg">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <div class="mb-4">
+                        <i class="bi bi-cart-check-fill custom-text-primary custom-icon-large"></i>
+                    </div>
+                    <h2 class="mb-3 custom-text-primary">¡Compra Exitosa!</h2>
+                    <p class="text-muted mb-4">Tu pedido ha sido procesado correctamente y está siendo preparado para el envío.</p>
+
+                    <div class="alert custom-alert mb-4">
+                        <h3 class="alert-heading custom-text-primary">Detalles de tu compra</h3>
+                        <p class="mb-1">N° de pedido: <span class="custom-bold">{{ session('order_number') }}</span></p>
+                        <p class="mb-0">Fecha: <span class="custom-bold">{{ session('order_date') }}</span></p>
+                    </div>
+
+                    <p class="small text-muted mb-4">
+                        Puedes ver el estado de tu pedido y hacer seguimiento desde tu perfil en cualquier momento.
+                    </p>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="custom-btn btn-primary-custom" data-bs-dismiss="modal" onclick="window.location.href='{{ route('home') }}'">
+                        <i class="bi bi-house me-2"></i>Volver al inicio
+                    </button>
+                    <button type="button" class="custom-btn btn-outline-custom" data-bs-dismiss="modal">
+                        <i class="bi bi-person me-2"></i>Quedarse en perfil
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endif
   </main>
 @endsection
+
+@if(session('order_created'))
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const modal = new bootstrap.Modal(document.getElementById('successPurchaseModal'));
+    modal.show();
+});
+</script>
+@endpush
+@endif

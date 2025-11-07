@@ -18,26 +18,37 @@ Route::patch('/cart/update/{item}', [App\Http\Controllers\CartController::class,
 Route::delete('/cart/remove/{item}', [App\Http\Controllers\CartController::class, 'remove'])->name('cart.remove');
 Route::get('/cart/count', [App\Http\Controllers\CartController::class, 'count'])->name('cart.count');
 
-Route::get('/checkout', [App\Http\Controllers\CheckoutController::class, 'index'])->name('checkout');
-
 Route::get('/contact', function () {
     return view('public.contact');
 })->name('contact');
 
 Route::get('/login', [App\Http\Controllers\AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login.post');
+Route::post('/login', [App\Http\Controllers\AuthController::class, 'login'])->name('login.attempt');
 
 Route::get('/register', [App\Http\Controllers\AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [App\Http\Controllers\AuthController::class, 'register'])->name('register.post');
+Route::post('/register', [App\Http\Controllers\AuthController::class, 'register'])->name('register.store');
 
-Route::middleware('auth')->group(function () {
+Route::get('/refresh-csrf', function () {
+    return response()->json(['token' => csrf_token()]);
+})->name('refresh.csrf');
+
+Route::get('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout.get');
+
+Route::get('/admin/login', [App\Http\Controllers\AuthController::class, 'showAdminLogin'])->name('admin.login');
+Route::post('/admin/login', [App\Http\Controllers\AuthController::class, 'adminLogin'])->name('admin.login.attempt');
+
+Route::middleware('protected')->group(function () {
     Route::get('/profile', [App\Http\Controllers\PublicProfileController::class, 'index'])->name('profile');
     Route::post('/profile', [App\Http\Controllers\PublicProfileController::class, 'update'])->name('profile.update');
     Route::post('/profile/password', [App\Http\Controllers\PublicProfileController::class, 'updatePassword'])->name('profile.password');
+
+    Route::get('/checkout', [App\Http\Controllers\CheckoutController::class, 'index'])->name('checkout');
+    Route::post('/checkout', [App\Http\Controllers\CheckoutController::class, 'store'])->name('checkout.store');
+
     Route::post('/logout', [App\Http\Controllers\AuthController::class, 'logout'])->name('logout');
 });
 
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware('admin')->group(function () {
     Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('dashboard');
 
     Route::get('/profile', [App\Http\Controllers\Admin\ProfileController::class, 'index'])->name('profile');

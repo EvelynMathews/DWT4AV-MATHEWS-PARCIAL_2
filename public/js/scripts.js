@@ -22,58 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-function showSuccessPurchaseModal() {
-  const modalHTML = `
-    <div class="modal fade" id="successPurchaseModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content card-bg">
-                <div class="modal-header border-0">
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body text-center py-4">
-                    <div class="mb-4">
-                        <i class="bi bi-cart-check-fill custom-text-primary custom-icon-large"></i>
-                    </div>
-                    <h2 class="mb-3 custom-text-primary">¡Compra Exitosa!</h2>
-                    <p class="text-muted mb-4">Tu pedido ha sido procesado correctamente y está siendo preparado para el envío.</p>
-                    
-                    <div class="alert custom-alert mb-4">
-                        <h3 class="alert-heading custom-text-primary">Detalles de tu compra</h3>
-                        <p class="mb-1">N° de pedido: <span class="custom-bold">#247635</span></p>
-                        <p class="mb-0">Fecha: <span class="custom-bold">05/09/2025</span></p>
-                    </div>
-                    
-                    <p class="small text-muted mb-4">
-                        Puedes ver el estado de tu pedido y hacer seguimiento desde tu perfil en cualquier momento.
-                    </p>
-                </div>
-                <div class="modal-footer border-0 justify-content-center">
-                    <button type="button" class="custom-btn btn-primary-custom" data-redirect="/">
-                        <i class="bi bi-house me-2"></i>Volver al inicio
-                    </button>
-                    <button type="button" class="custom-btn btn-outline-custom" data-redirect="/profile">
-                        <i class="bi bi-person me-2"></i>Ver mi perfil
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-    `;
-  document.body.insertAdjacentHTML('beforeend', modalHTML);
-  const modal = new bootstrap.Modal(document.getElementById('successPurchaseModal'));
-  modal.show();
-  const redirectButtons = document.querySelectorAll('#successPurchaseModal [data-redirect]');
-  redirectButtons.forEach(button => {
-    button.addEventListener('click', function () {
-      window.location.href = this.dataset.redirect;
-    });
-  });
-
-  document.getElementById('successPurchaseModal').addEventListener('hidden.bs.modal', function () {
-    window.location.href = '/';
-  });
-}
-
 function showContactNotification(message) {
   const notification = document.createElement('div');
   notification.className = 'alert alert-success position-fixed top-0 end-0 m-3';
@@ -149,33 +97,6 @@ document.addEventListener('DOMContentLoaded', function () {
       e.preventDefault();
       showContactNotification('Formulario de contacto enviado con éxito. Te responderemos pronto.');
       contactForm.reset();
-    });
-  }
-
-  const payButton = document.getElementById('payButton');
-  const checkoutForm = document.getElementById('checkoutForm');
-
-  if (payButton && checkoutForm) {
-
-    payButton.addEventListener('click', function (e) {
-      e.preventDefault();
-
-      let isValid = true;
-      const inputs = checkoutForm.querySelectorAll('input[required]');
-      inputs.forEach(input => {
-        if (!input.value.trim()) {
-          isValid = false;
-          input.classList.add('is-invalid');
-        } else {
-          input.classList.remove('is-invalid');
-        }
-      });
-
-      if (isValid) {
-        showSuccessPurchaseModal();
-      } else {
-        showContactNotification('Por favor, completa todos los campos requeridos.');
-      }
     });
   }
 });
