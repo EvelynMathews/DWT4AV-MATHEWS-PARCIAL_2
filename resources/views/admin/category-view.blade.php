@@ -5,7 +5,7 @@
 @section('active-categories', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Breadcrumb -->
@@ -259,7 +259,6 @@
       </div>
 
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

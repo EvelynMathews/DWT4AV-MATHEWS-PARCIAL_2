@@ -5,7 +5,7 @@
 @section('active-categories', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
       <x-admin.breadcrumb :items="[
         ['url' => route('admin.dashboard'), 'label' => 'Dashboard'],
@@ -220,7 +220,6 @@
         </div>
       </div>
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

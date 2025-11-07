@@ -5,7 +5,7 @@
 @section('active-orders', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <x-admin.breadcrumb :items="[
@@ -114,6 +114,7 @@
                 <div class="border mb-3 p-3 product-card-mobile">
                   <div class="d-flex align-items-start gap-3 mb-3">
                     <img src="{{ asset('storage/' . $imageUrl) }}"
+                      alt="{{ $item->name }}"
                       class="product-thumb rounded flex-shrink-0" width="50">
                     <div class="flex-grow-1">
                       <h3 class="custom-h3 mb-1">{{ $item->name }}</h3>
@@ -255,7 +256,6 @@
       <div id="orderViewMessage" class="mt-3"></div>
 
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

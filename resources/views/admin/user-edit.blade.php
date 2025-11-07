@@ -5,7 +5,7 @@
 @section('active-users', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Breadcrumb -->
@@ -99,6 +99,7 @@
                 <div class="mb-3">
                   <label class="form-label">Rol *</label>
                   <select class="form-select" name="role" required>
+                    <option value="" disabled {{ $user->role ? '' : 'selected' }}>Seleccionar rol...</option>
                     <option value="admin" {{ $user->role === 'admin' ? 'selected' : '' }}>Administrador</option>
                     <option value="editor" {{ $user->role === 'editor' ? 'selected' : '' }}>Editor</option>
                     <option value="customer" {{ $user->role === 'customer' ? 'selected' : '' }}>Cliente</option>
@@ -107,6 +108,7 @@
                 <div class="mb-3">
                   <label class="form-label">Estado *</label>
                   <select class="form-select" name="status" required>
+                    <option value="" disabled {{ $user->status ? '' : 'selected' }}>Seleccionar estado...</option>
                     <option value="Activo" {{ $user->status === 'Activo' ? 'selected' : '' }}>Activo</option>
                     <option value="Inactivo" {{ $user->status === 'Inactivo' ? 'selected' : '' }}>Inactivo</option>
                     <option value="Suspendido" {{ $user->status === 'Suspendido' ? 'selected' : '' }}>Suspendido</option>
@@ -158,7 +160,6 @@
 
 
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

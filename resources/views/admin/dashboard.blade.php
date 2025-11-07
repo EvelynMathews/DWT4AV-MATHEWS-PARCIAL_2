@@ -5,8 +5,7 @@
 @section('active-dashboard', 'active')
 
 @section('content')
-<main class="py-4">
-        <div class="container">
+<div class="container">
 
             <!-- Header -->
             <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-md-between mb-4 gap-3">
@@ -327,8 +326,5 @@
                 </div>
             </div>
 
-        </div>
-    </main>
-
-    <x-footer />
+    </div>
 @endsection

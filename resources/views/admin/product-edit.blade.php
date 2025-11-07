@@ -5,7 +5,7 @@
 @section('active-products', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Breadcrumb -->
@@ -68,6 +68,7 @@
                   <div class="col-md-6 mb-3">
                     <label class="form-label">Estado *</label>
                     <select name="status" class="form-select" required>
+                      <option value="" disabled {{ $product->status ? '' : 'selected' }}>Seleccionar estado...</option>
                       <option value="Activo" {{ $product->status == 'Activo' ? 'selected' : '' }}>Activo</option>
                       <option value="Inactivo" {{ $product->status == 'Inactivo' ? 'selected' : '' }}>Inactivo</option>
                       <option value="Borrador" {{ $product->status == 'Borrador' ? 'selected' : '' }}>Borrador</option>
@@ -327,7 +328,6 @@
       </div>
 
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

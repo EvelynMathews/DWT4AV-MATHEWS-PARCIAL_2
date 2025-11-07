@@ -3,8 +3,7 @@
 @section('title', 'Mi Perfil — Admin')
 
 @section('content')
-<main>
-    <section class="parallax-section py-5">
+<section class="parallax-section py-5">
       <div class="container">
         <h1 class="custom-h1 text-center mb-5">Perfil de Administrador</h1>
 
@@ -175,8 +174,4 @@
         </div>
       </div>
     </section>
-  </main>
-
-  <!-- FOOTER -->
-  <x-footer />
 @endsection

@@ -5,7 +5,7 @@
 @section('active-orders', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <x-admin.breadcrumb :items="[
@@ -52,6 +52,7 @@
               <div class="col-lg-4 mb-3">
                 <label class="form-label">Estado *</label>
                 <select class="form-select" name="status" required>
+                  <option value="" disabled {{ $order->status ? '' : 'selected' }}>Seleccionar estado...</option>
                   <option value="Pendiente" {{ $order->status === 'Pendiente' ? 'selected' : '' }}>Pendiente</option>
                   <option value="Procesando" {{ $order->status === 'Procesando' ? 'selected' : '' }}>Procesando</option>
                   <option value="Completada" {{ $order->status === 'Completada' ? 'selected' : '' }}>Completada</option>
@@ -197,8 +198,9 @@
                   @endphp
                   <div class="border mb-3 p-3 product-card-mobile">
                     <div class="d-flex align-items-start gap-3 mb-3">
-                      <img src="{{ asset('storage/' . $imageUrl) }}"
-                        class="product-thumb rounded flex-shrink-0" width="50">
+                    <img src="{{ asset('storage/' . $imageUrl) }}"
+                      alt="{{ $item->product->description ?? $item->product->name }}"
+                      class="product-thumb rounded flex-shrink-0" width="50">
                       <div class="flex-grow-1">
                         <h3 class="custom-h3 mb-1">{{ $item->product->name }}</h3>
                         <small class="text-muted">SKU: {{ $item->product->sku }}</small>
@@ -410,7 +412,7 @@
       </form>
 
     </div>
-  </main>
+  
 
   <div class="modal fade" id="modalDeleteOrderItem" tabindex="-1" aria-labelledby="modalDeleteOrderItemLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -430,5 +432,4 @@
     </div>
   </div>
 
-  <x-footer />
 @endsection

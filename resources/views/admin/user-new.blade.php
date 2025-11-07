@@ -5,7 +5,7 @@
 @section('active-users', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Breadcrumb -->
@@ -115,7 +115,7 @@
 
 
     </div>
-  </main>
+  
 
   <!-- FOOTER -->
   <footer class="py-5">

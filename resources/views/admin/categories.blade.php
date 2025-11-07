@@ -5,7 +5,7 @@
 @section('active-categories', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Breadcrumb -->
@@ -143,9 +143,8 @@
       />
 
     </div>
-  </main>
+  
 
-  <x-footer />
 
   <script src="{{ asset('js/admin-search.js') }}"></script>
 @endsection

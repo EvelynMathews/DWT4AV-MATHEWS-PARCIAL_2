@@ -5,7 +5,7 @@
 @section('active-orders', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <x-admin.breadcrumb :items="[
@@ -53,6 +53,7 @@
               <div class="col-md-4 mb-3">
                 <label class="form-label">Estado *</label>
                 <select name="status" class="form-select" required>
+                  <option value="" disabled>Seleccionar estado...</option>
                   <option value="Pendiente" selected>Pendiente</option>
                   <option value="Procesando">Procesando</option>
                   <option value="Completada">Completada</option>
@@ -234,7 +235,6 @@
       </form>
 
     </div>
-  </main>
+  
 
-  <x-footer />
 @endsection

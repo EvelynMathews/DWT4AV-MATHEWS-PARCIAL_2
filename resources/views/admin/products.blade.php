@@ -5,7 +5,7 @@
 @section('active-products', 'active')
 
 @section('content')
-<main class="py-4">
+
     <div class="container">
 
       <!-- Encabezado + acciones -->
@@ -137,10 +137,6 @@
         message="¿Seguro que querés eliminar este producto? Esta acción no se puede deshacer."
       />
     </div> <!-- Cierre del container -->
-  </main>
-
-  <!-- FOOTER -->
-  <x-footer />
 
   <script src="{{ asset('js/admin-search.js') }}"></script>
 @endsection
