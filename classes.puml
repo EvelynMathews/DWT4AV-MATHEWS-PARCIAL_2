@@ -1,0 +1,271 @@
+@startuml
+hide circle
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam dpi 150
+
+title Barcino Atelier — Backend (PHP) Domain Model
+
+package "Usuarios" as Users {
+  class User {
+    +id: int
+    +first_name: string
+    +last_name: string
+    +email: string
+    +password: string
+    +phone: string
+    +address: string
+    +city: string
+    +postal_code: string
+    +autonomous_community: string
+    +user_type: enum(Cliente, VIP, Premium, Cliente frecuente)
+    +status: enum(Activo, Inactivo)
+    +created_at: datetime
+    +updated_at: datetime
+  }
+}
+
+package "Catálogo" as Catalog {
+  class Category {
+    +id: int
+    +code: string
+    +name: string
+    +slug: string
+    +description: text
+    +image_url: string
+    +display_order: int
+    +status: enum(Activa, Inactiva, Borrador)
+    +created_at: datetime
+    +updated_at: datetime
+  }
+
+  class Product {
+    +id: int
+    +category_id: int
+    +sku: string
+    +name: string
+    +short_description: string
+    +description: text
+    +price: decimal(10,2)
+    +cost_price: decimal(10,2)
+    +stock_quantity: int
+    +min_stock: int
+    +track_stock: bool
+    +allow_backorder: bool
+    +status: enum(Activo, Inactivo, Borrador)
+    +weight: decimal(8,2)
+    +dimensions: string
+    +material: string
+    +color: string
+    +finish: string
+    +origin: string
+    +warranty_years: int
+    +care_instructions: text
+    +created_at: datetime
+    +updated_at: datetime
+  }
+
+  class ProductImage {
+    +id: int
+    +product_id: int
+    +image_url: string
+    +alt_text: string
+    +display_order: int
+    +is_primary: bool
+    +created_at: datetime
+  }
+
+  Category "1" -- "0..*" Product : contiene
+  Product "1" -- "0..*" ProductImage : imágenes
+}
+
+package "Carrito" as CartPkg {
+  class Cart {
+    +id: int
+    +user_id: int
+    +created_at: datetime
+    +updated_at: datetime
+    +expires_at: datetime
+  }
+
+  class CartItem {
+    +id: int
+    +cart_id: int
+    +product_id: int
+    +quantity: int
+    +unit_price: decimal(10,2)
+    +created_at: datetime
+    +updated_at: datetime
+  }
+
+  Cart "1" -- "0..*" CartItem : contiene
+  CartItem "*" -- "1" Product : refiere
+}
+
+package "Pedidos" as Orders {
+  class Order {
+    +id: int
+    +user_id: int
+    +order_number: string
+    +customer_name: string
+    +status: enum(Pendiente, Procesando, Completada, Cancelada)
+    +subtotal: decimal(10,2)
+    +tax: decimal(10,2)
+    +shipping_cost: decimal(10,2)
+    +total: decimal(10,2)
+    +tracking_number: string
+    +created_at: datetime
+    +updated_at: datetime
+  }
+
+  class OrderItem {
+    +id: int
+    +order_id: int
+    +product_id: int
+    +sku: string
+    +name: string
+    +quantity: int
+    +unit_price: decimal(10,2)
+    +subtotal: decimal(10,2)
+    +created_at: datetime
+  }
+
+  class Payment {
+    +id: int
+    +order_id: int
+    +method: enum(Tarjeta, Transferencia, Efectivo)
+    +status: enum(Pendiente, Pagado, Fallido, Reembolsado)
+    +card_holder: string
+    +card_last4: string
+    +card_expiry: string
+    +transaction_id: string
+    +created_at: datetime
+    +updated_at: datetime
+  }
+
+  class OrderShippingAddress {
+    +id: int
+    +order_id: int
+    +address: string
+    +floor_door: string
+    +city: string
+    +postal_code: string
+    +autonomous_community: string
+    +country: string
+    +created_at: datetime
+  }
+
+  Order "1" -- "0..*" OrderItem : ítems
+  Order "1" -- "1" Payment : pago
+  Order "1" -- "1" OrderShippingAddress : envío
+  OrderItem "*" -- "1" Product : producto
+}
+
+package "Contacto" as Contact {
+  class ContactMessage {
+    +id: int
+    +first_name: string
+    +last_name: string
+    +email: string
+    +message: text
+    +status: enum(Pendiente, Leído, Respondido)
+    +created_at: datetime
+  }
+}
+
+Users.User "1" -- "0..*" Orders.Order : realiza
+Users.User "1" -- "0..1" CartPkg.Cart : posee
+
+
+note right of Catalog.Product
+  Campos observados en las vistas:
+  - SKU, precio, stock_quantity
+  - Imágenes múltiples (ProductImage)
+  - Atributos: weight, dimensions, material,
+    color, finish, origin, warranty_years
+  - Estados: Activo, Inactivo, Borrador
+
+  Visto en: products.html, product.html,
+  admin/products.html, admin/product-view.html
+end note
+
+note bottom of Orders.Order
+  Estados observados en Admin:
+  - Pendiente, Procesando, Completada, Cancelada
+
+  Campos clave:
+  - order_number (formato: #ORD-001, BA-001)
+  - customer_name (desnormalizado para reporting)
+  - tracking_number (para seguimiento)
+
+  Visto en: profile.html, checkout.html,
+  admin/orders.html, admin/order-view.html
+end note
+
+note left of Users.User
+  Campos observados en las vistas:
+  - Información personal: first_name, last_name,
+    email, phone
+  - Dirección: address, city, postal_code,
+    autonomous_community
+  - user_type: Cliente, VIP, Premium,
+    Cliente frecuente (para clasificación)
+  - purchases_count (calculado desde orders)
+
+  Visto en: register.html, profile.html,
+  admin/users.html, admin/user-view.html
+end note
+
+note top of OrderShippingAddress
+  Campos del formulario checkout.html:
+  - address: Dirección completa
+  - floor_door: Piso/Puerta
+  - city: Barcelona
+  - postal_code: 08008
+  - autonomous_community: Dropdown con
+    todas las comunidades de España
+end note
+
+note bottom of Payment
+  Campos de pago en checkout.html:
+  - card_number (almacenar solo últimos 4)
+  - card_expiry (formato MM/AA)
+  - cvv (no almacenar)
+  - card_holder: nombre en tarjeta
+
+  Métodos: Tarjeta, Transferencia, Efectivo
+  Estados: Pendiente, Pagado, Fallido,
+  Reembolsado
+end note
+
+note right of Catalog.Category
+  Categorías vistas en products.html:
+  - Collares
+  - Brazaletes
+  - Aros
+  - Anillos
+  - Edición Limitada
+  - Destacados
+
+  Campos: name, slug, description,
+  image_url, display_order, status
+end note
+
+note left of CartPkg.Cart
+  Funcionalidades vistas en cart.html:
+  - Modificar cantidades (+/-)
+  - Eliminar artículos
+  - Calcular subtotal, envío, impuestos
+  - Persistencia por usuario
+  - Expiración automática (expires_at)
+end note
+
+note right of Contact.ContactMessage
+  Formulario de contacto (contact.html):
+  - first_name, last_name
+  - email (validación requerida)
+  - message (textarea)
+  - status para seguimiento admin
+end note
+
+@enduml
