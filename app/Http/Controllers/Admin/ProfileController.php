@@ -15,7 +15,7 @@ class ProfileController extends Controller
 {
     public function index()
     {
-        $user = auth()->user() ?? User::where('role', 'admin')->first();
+        $user = auth('admin')->user();
 
         $totalProducts = Product::count();
         $totalUsers = User::where('role', 'customer')->count();
@@ -27,7 +27,7 @@ class ProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request)
     {
-        $user = auth()->user() ?? User::where('role', 'admin')->first();
+        $user = auth('admin')->user();
 
         $validated = $request->validated();
 
@@ -43,7 +43,7 @@ class ProfileController extends Controller
 
     public function updatePassword(PasswordUpdateRequest $request)
     {
-        $user = auth()->user() ?? User::where('role', 'admin')->first();
+        $user = auth('admin')->user();
 
         $validated = $request->validated();
 

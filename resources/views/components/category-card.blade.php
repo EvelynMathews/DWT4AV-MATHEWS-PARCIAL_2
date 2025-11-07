@@ -1,6 +1,6 @@
 <div class="col-12 col-md-4">
     <div class="card card-bg category-card h-100 border-0 shadow-sm text-center">
-        <img class="card-img-top" src="{{ asset($category->image_url) }}"
+        <img class="card-img-top" src="{{ asset('storage/' . $category->image_url) }}"
             alt="Colección de {{ strtolower($category->name) }}">
         <div class="card-body">
             <h3>{{ $category->name }}</h3>

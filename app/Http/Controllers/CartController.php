@@ -13,9 +13,9 @@ class CartController extends Controller
 {
     private function getCart()
     {
-        if (Auth::check()) {
+        if (Auth::guard('web')->check()) {
             $cart = Cart::firstOrCreate(
-                ['user_id' => Auth::id()],
+                ['user_id' => Auth::guard('web')->id()],
                 ['expires_at' => now()->addDays(30)]
             );
         } else {
@@ -66,11 +66,15 @@ class CartController extends Controller
             ]);
         }
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Producto agregado al carrito',
-            'cartCount' => $cart->items()->sum('quantity')
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Producto agregado al carrito',
+                'cartCount' => $cart->items()->sum('quantity')
+            ]);
+        }
+
+        return back()->with('success', 'Producto agregado al carrito');
     }
 
     public function update(Request $request, $itemId)

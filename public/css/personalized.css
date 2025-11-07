@@ -280,7 +280,7 @@ h3 {
 }
 
 .parallax-section {
-  background-image: url('../assets/imgs/parc-guell-mosaicos-rosa.webp');
+  background-image: url('../storage/imgs/parc-guell-mosaicos-rosa.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -519,7 +519,7 @@ h3 {
     height: 60vh;
     min-height: 400px;
     background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
-        url('../assets/imgs/about-us/herosection-origins.webp');
+        url('../storage/imgs/about-us/herosection-origins.webp');
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
@@ -717,7 +717,7 @@ h3 {
 /* ========================================================================== */
 
 .contact-hero {
-  background-image: url('../assets/imgs/contact-us.webp');
+  background-image: url('../storage/imgs/contact-us.webp');
   background-attachment: fixed;
   background-position: center;
   background-repeat: no-repeat;
@@ -1468,7 +1468,7 @@ h3 {
 .login-image {
   width: 100%;
   height: 100%;
-  background-image: url('../assets/imgs/forms.webp');
+  background-image: url('../storage/imgs/forms.webp');
   background-size: cover;
   background-position: center;
   border-radius: 8px;
@@ -1626,7 +1626,7 @@ body.login-body {
 .register-image {
   width: 100%;
   height: 100%;
-  background-image: url('../assets/imgs/forms.webp');
+  background-image: url('../storage/imgs/forms.webp');
   background-size: cover;
   background-position: center;
   border-radius: 8px;
@@ -2650,14 +2650,29 @@ a:focus {
 /* ========================================================================== */
 
 .admin-order-dropdown {
-  max-height: 400px;
+  max-height: 250px;
   overflow-y: auto;
   overflow-x: hidden;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Media queries para ajustar altura del dropdown según tamaño de pantalla */
+@media (min-width: 768px) {
+  .admin-order-dropdown {
+    max-height: 105px;
+  }
+}
+
+@media (min-width: 992px) {
+  .admin-order-dropdown {
+    max-height: 105px;
+  }
 }
 
 .admin-client-dropdown {
   max-height: 250px;
   overflow-y: auto;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
 }
 
 .client-avatar-primary {
@@ -2755,3 +2770,21 @@ a:focus {
 }
 
 
+
+.cart-notification {
+
+.toast.custom-success-toast {
+  background-color: rgba(40, 167, 69, 0.90);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.toast.custom-success-toast .toast-body {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.toast.custom-success-toast .btn-close-white {
+  filter: brightness(1.2);
+}

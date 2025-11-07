@@ -47,9 +47,9 @@ class CategoryController extends Controller
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/imgs/categories'), $filename);
+            $file->storeAs('public/imgs/categories', $filename);
 
-            $validated['image_url'] = 'assets/imgs/categories/' . $filename;
+            $validated['image_url'] = 'imgs/categories/' . $filename;
         }
 
         Category::create($validated);
@@ -91,7 +91,7 @@ class CategoryController extends Controller
 
         if ($request->hasFile('image')) {
             if ($category->image_url) {
-                $oldImagePath = public_path($category->image_url);
+                $oldImagePath = storage_path('app/public/' . $category->image_url);
                 if (file_exists($oldImagePath)) {
                     unlink($oldImagePath);
                 }
@@ -99,9 +99,9 @@ class CategoryController extends Controller
 
             $file = $request->file('image');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/imgs/categories'), $filename);
+            $file->storeAs('public/imgs/categories', $filename);
 
-            $validated['image_url'] = 'assets/imgs/categories/' . $filename;
+            $validated['image_url'] = 'imgs/categories/' . $filename;
         }
 
         $category->update($validated);
@@ -114,7 +114,7 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
 
         if ($category->image_url) {
-            $imagePath = public_path($category->image_url);
+            $imagePath = storage_path('app/public/' . $category->image_url);
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }
@@ -130,7 +130,7 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
 
         if ($category->image_url) {
-            $imagePath = public_path($category->image_url);
+            $imagePath = storage_path('app/public/' . $category->image_url);
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }

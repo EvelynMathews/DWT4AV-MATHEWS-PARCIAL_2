@@ -57,40 +57,58 @@
                 <div class="row">
                   <div class="col-md-8 mb-3">
                     <label class="form-label">Nombre del Producto *</label>
-                    <input type="text" class="form-control" name="name" placeholder="Ej: Collar Mediterráneo" required>
+                    <input type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" placeholder="Ej: Collar Mediterráneo" required>
+                    @error('name')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                   </div>
                   <div class="col-md-4 mb-3">
                     <label class="form-label">SKU *</label>
-                    <input type="text" class="form-control" name="sku" placeholder="BA-XXX-000" required>
+                    <input type="text" class="form-control @error('sku') is-invalid @enderror" name="sku" value="{{ old('sku') }}" placeholder="BA-XXX-000" required>
+                    @error('sku')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                     <small class="text-muted">Código único del producto</small>
                   </div>
                   <div class="col-md-6 mb-3">
                     <label class="form-label">Categoría *</label>
-                    <select class="form-select" name="category_id" required>
+                    <select class="form-select @error('category_id') is-invalid @enderror" name="category_id" required>
                       <option value="" selected>Seleccionar categoría...</option>
                       @foreach($categories as $category)
-                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        <option value="{{ $category->id }}" {{ old('category_id') == $category->id ? 'selected' : '' }}>{{ $category->name }}</option>
                       @endforeach
                     </select>
+                    @error('category_id')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                   </div>
                   <div class="col-md-6 mb-3">
                     <label class="form-label">Estado Inicial *</label>
-                    <select class="form-select" name="status" required>
+                    <select class="form-select @error('status') is-invalid @enderror" name="status" required>
                       <option value="">Seleccionar estado...</option>
-                      <option value="Borrador">Borrador</option>
-                      <option value="Activo" selected>Activo</option>
-                      <option value="Inactivo">Inactivo</option>
+                      <option value="Borrador" {{ old('status') == 'Borrador' ? 'selected' : '' }}>Borrador</option>
+                      <option value="Activo" {{ old('status', 'Activo') == 'Activo' ? 'selected' : '' }}>Activo</option>
+                      <option value="Inactivo" {{ old('status') == 'Inactivo' ? 'selected' : '' }}>Inactivo</option>
                     </select>
+                    @error('status')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                   </div>
                   <div class="col-12 mb-3">
                     <label class="form-label">Descripción Corta *</label>
-                    <textarea class="form-control" name="short_description" rows="2"
-                      placeholder="Descripción breve que aparecerá en listados..." required></textarea>
+                    <textarea class="form-control @error('short_description') is-invalid @enderror" name="short_description" rows="2"
+                      placeholder="Descripción breve que aparecerá en listados..." required>{{ old('short_description') }}</textarea>
+                    @error('short_description')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                   </div>
                   <div class="col-12 mb-3">
                     <label class="form-label">Descripción Completa *</label>
-                    <textarea class="form-control" name="description" rows="4"
-                      placeholder="Descripción detallada del producto, materiales, inspiración, etc..." required></textarea>
+                    <textarea class="form-control @error('description') is-invalid @enderror" name="description" rows="4"
+                      placeholder="Descripción detallada del producto, materiales, inspiración, etc..." required>{{ old('description') }}</textarea>
+                    @error('description')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
                   </div>
                 </div>
               </div>
@@ -104,7 +122,10 @@
               <div class="dashboard-card-body">
                 <div class="mb-3">
                   <label for="primary_image" class="form-label">Imagen Principal *</label>
-                  <input type="file" class="form-control" id="primary_image" name="primary_image" accept="image/*" required>
+                  <input type="file" class="form-control @error('primary_image') is-invalid @enderror" id="primary_image" name="primary_image" accept="image/*" required>
+                  @error('primary_image')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                   <small class="text-muted">Formatos: JPG, PNG, WEBP. Tamaño máximo: 2MB</small>
                 </div>
                 <div class="mb-3">
@@ -217,20 +238,32 @@
               <div class="dashboard-card-body">
                 <div class="mb-3">
                   <label class="form-label">Precio de Venta (€) *</label>
-                  <input type="number" class="form-control" name="price" placeholder="0.00" step="0.01" min="0" required>
+                  <input type="number" class="form-control @error('price') is-invalid @enderror" name="price" value="{{ old('price') }}" placeholder="0.00" step="0.01" min="0" required>
+                  @error('price')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                 </div>
                 <div class="mb-3">
                   <label class="form-label">Precio de Costo (€)</label>
-                  <input type="number" class="form-control" name="cost_price" placeholder="0.00" step="0.01" min="0">
+                  <input type="number" class="form-control @error('cost_price') is-invalid @enderror" name="cost_price" value="{{ old('cost_price') }}" placeholder="0.00" step="0.01" min="0">
+                  @error('cost_price')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                   <small class="text-muted">Opcional, para cálculo de ganancias</small>
                 </div>
                 <div class="mb-3">
                   <label class="form-label">Stock Inicial *</label>
-                  <input type="number" class="form-control" name="stock_quantity" placeholder="0" min="0" required>
+                  <input type="number" class="form-control @error('stock_quantity') is-invalid @enderror" name="stock_quantity" value="{{ old('stock_quantity') }}" placeholder="0" min="0" required>
+                  @error('stock_quantity')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                 </div>
                 <div class="mb-3">
-                  <label class="form-label">Stock Mínimo</label>
-                  <input type="number" class="form-control" name="stock_min" placeholder="5" min="0">
+                  <label class="form-label">Stock Mínimo *</label>
+                  <input type="number" class="form-control @error('min_stock') is-invalid @enderror" name="min_stock" value="{{ old('min_stock') }}" placeholder="5" min="0" required>
+                  @error('min_stock')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
                   <small class="text-muted">Aviso cuando el stock baje de este número</small>
                 </div>
                 <div class="mb-3">

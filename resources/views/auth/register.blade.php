@@ -33,7 +33,7 @@
                                                 </div>
                                             @endif
 
-                                            <form method="POST" action="{{ route('register.post') }}">
+                                            <form method="POST" action="{{ route('register.store') }}">
                                                 @csrf
                                                 <div class="row mb-3">
                                                     <div class="col-md-6">

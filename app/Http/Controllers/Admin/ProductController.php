@@ -45,7 +45,7 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:0',
             'cost_price' => 'nullable|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
-            'min_stock' => 'nullable|integer|min:0',
+            'min_stock' => 'required|integer|min:0',
             'weight' => 'nullable|numeric|min:0',
             'dimensions' => 'nullable|string|max:255',
             'material' => 'nullable|string|max:255',
@@ -59,6 +59,26 @@ class ProductController extends Controller
             'keywords' => 'nullable|string|max:255',
             'primary_image' => 'required|image|max:2048',
             'additional_images.*' => 'nullable|image|max:2048',
+        ], [
+            'name.required' => 'El nombre del producto es obligatorio',
+            'sku.required' => 'El SKU es obligatorio',
+            'sku.unique' => 'Este SKU ya existe',
+            'category_id.required' => 'La categoría es obligatoria',
+            'status.required' => 'El estado es obligatorio',
+            'short_description.required' => 'La descripción corta es obligatoria',
+            'description.required' => 'La descripción completa es obligatoria',
+            'price.required' => 'El precio de venta es obligatorio',
+            'price.numeric' => 'El precio debe ser un número',
+            'price.min' => 'El precio no puede ser negativo',
+            'stock_quantity.required' => 'El stock inicial es obligatorio',
+            'stock_quantity.integer' => 'El stock debe ser un número entero',
+            'stock_quantity.min' => 'El stock no puede ser negativo',
+            'min_stock.required' => 'El stock mínimo es obligatorio',
+            'min_stock.integer' => 'El stock mínimo debe ser un número entero',
+            'min_stock.min' => 'El stock mínimo no puede ser negativo',
+            'primary_image.required' => 'La imagen principal es obligatoria',
+            'primary_image.image' => 'El archivo debe ser una imagen',
+            'primary_image.max' => 'La imagen no puede superar los 2MB',
         ]);
 
         $product = Product::create([
@@ -71,7 +91,7 @@ class ProductController extends Controller
             'price' => $validated['price'],
             'cost_price' => $validated['cost_price'] ?? null,
             'stock_quantity' => $validated['stock_quantity'],
-            'min_stock' => $validated['min_stock'] ?? null,
+            'min_stock' => $validated['min_stock'],
             'weight' => $validated['weight'] ?? null,
             'dimensions' => $validated['dimensions'] ?? null,
             'material' => $validated['material'] ?? null,
@@ -90,10 +110,10 @@ class ProductController extends Controller
         if ($request->hasFile('primary_image')) {
             $file = $request->file('primary_image');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/imgs/products'), $filename);
+            $file->storeAs('public/imgs/products', $filename);
 
             $product->images()->create([
-                'image_url' => 'assets/imgs/products/' . $filename,
+                'image_url' => 'imgs/products/' . $filename,
                 'alt_text' => $validated['name'],
                 'is_primary' => true,
                 'display_order' => 0,
@@ -104,10 +124,10 @@ class ProductController extends Controller
             $order = 1;
             foreach ($request->file('additional_images') as $file) {
                 $filename = time() . '_' . $order . '_' . $file->getClientOriginalName();
-                $file->move(public_path('assets/imgs/products'), $filename);
+                $file->storeAs('public/imgs/products', $filename);
 
                 $product->images()->create([
-                    'image_url' => 'assets/imgs/products/' . $filename,
+                    'image_url' => 'imgs/products/' . $filename,
                     'alt_text' => $validated['name'],
                     'is_primary' => false,
                     'display_order' => $order,
@@ -146,7 +166,7 @@ class ProductController extends Controller
             'price' => 'required|numeric|min:0',
             'cost_price' => 'nullable|numeric|min:0',
             'stock_quantity' => 'required|integer|min:0',
-            'min_stock' => 'nullable|integer|min:0',
+            'min_stock' => 'required|integer|min:0',
             'weight' => 'nullable|numeric|min:0',
             'dimensions' => 'nullable|string|max:255',
             'material' => 'nullable|string|max:255',
@@ -160,6 +180,25 @@ class ProductController extends Controller
             'keywords' => 'nullable|string|max:255',
             'primary_image' => 'nullable|image|max:2048',
             'additional_images.*' => 'nullable|image|max:2048',
+        ], [
+            'name.required' => 'El nombre del producto es obligatorio',
+            'sku.required' => 'El SKU es obligatorio',
+            'sku.unique' => 'Este SKU ya existe',
+            'category_id.required' => 'La categoría es obligatoria',
+            'status.required' => 'El estado es obligatorio',
+            'short_description.required' => 'La descripción corta es obligatoria',
+            'description.required' => 'La descripción completa es obligatoria',
+            'price.required' => 'El precio de venta es obligatorio',
+            'price.numeric' => 'El precio debe ser un número',
+            'price.min' => 'El precio no puede ser negativo',
+            'stock_quantity.required' => 'El stock inicial es obligatorio',
+            'stock_quantity.integer' => 'El stock debe ser un número entero',
+            'stock_quantity.min' => 'El stock no puede ser negativo',
+            'min_stock.required' => 'El stock mínimo es obligatorio',
+            'min_stock.integer' => 'El stock mínimo debe ser un número entero',
+            'min_stock.min' => 'El stock mínimo no puede ser negativo',
+            'primary_image.image' => 'El archivo debe ser una imagen',
+            'primary_image.max' => 'La imagen no puede superar los 2MB',
         ]);
 
         $product->update([
@@ -172,7 +211,7 @@ class ProductController extends Controller
             'price' => $validated['price'],
             'cost_price' => $validated['cost_price'] ?? null,
             'stock_quantity' => $validated['stock_quantity'],
-            'min_stock' => $validated['min_stock'] ?? null,
+            'min_stock' => $validated['min_stock'],
             'weight' => $validated['weight'] ?? null,
             'dimensions' => $validated['dimensions'] ?? null,
             'material' => $validated['material'] ?? null,
@@ -191,7 +230,7 @@ class ProductController extends Controller
         if ($request->hasFile('primary_image')) {
             $oldPrimaryImage = $product->images()->where('is_primary', true)->first();
             if ($oldPrimaryImage) {
-                $oldImagePath = public_path($oldPrimaryImage->image_url);
+                $oldImagePath = storage_path('app/public/' . $oldPrimaryImage->image_url);
                 if (file_exists($oldImagePath)) {
                     unlink($oldImagePath);
                 }
@@ -200,10 +239,10 @@ class ProductController extends Controller
 
             $file = $request->file('primary_image');
             $filename = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assets/imgs/products'), $filename);
+            $file->storeAs('public/imgs/products', $filename);
 
             $product->images()->create([
-                'image_url' => 'assets/imgs/products/' . $filename,
+                'image_url' => 'imgs/products/' . $filename,
                 'alt_text' => $validated['name'],
                 'is_primary' => true,
                 'display_order' => 0,
@@ -216,10 +255,10 @@ class ProductController extends Controller
 
             foreach ($request->file('additional_images') as $file) {
                 $filename = time() . '_' . $order . '_' . $file->getClientOriginalName();
-                $file->move(public_path('assets/imgs/products'), $filename);
+                $file->storeAs('public/imgs/products', $filename);
 
                 $product->images()->create([
-                    'image_url' => 'assets/imgs/products/' . $filename,
+                    'image_url' => 'imgs/products/' . $filename,
                     'alt_text' => $validated['name'],
                     'is_primary' => false,
                     'display_order' => $order,
@@ -234,16 +273,16 @@ class ProductController extends Controller
                 $image = $product->images()->find($imageId);
 
                 if ($image) {
-                    $oldImagePath = public_path($image->image_url);
+                    $oldImagePath = storage_path('app/public/' . $image->image_url);
                     if (file_exists($oldImagePath)) {
                         unlink($oldImagePath);
                     }
 
                     $filename = time() . '_' . $imageId . '_' . $file->getClientOriginalName();
-                    $file->move(public_path('assets/imgs/products'), $filename);
+                    $file->storeAs('public/imgs/products', $filename);
 
                     $image->update([
-                        'image_url' => 'assets/imgs/products/' . $filename,
+                        'image_url' => 'imgs/products/' . $filename,
                         'alt_text' => $validated['name'],
                     ]);
                 }
@@ -258,7 +297,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($id);
 
         foreach ($product->images as $image) {
-            $imagePath = public_path($image->image_url);
+            $imagePath = storage_path('app/public/' . $image->image_url);
             if (file_exists($imagePath)) {
                 unlink($imagePath);
             }
@@ -275,7 +314,7 @@ class ProductController extends Controller
         $product = Product::findOrFail($productId);
         $image = $product->images()->findOrFail($imageId);
 
-        $imagePath = public_path($image->image_url);
+        $imagePath = storage_path('app/public/' . $image->image_url);
         if (file_exists($imagePath)) {
             unlink($imagePath);
         }

@@ -8,9 +8,9 @@
     <section class="hero-section">
         <div class="video-container">
             <video id="heroVideo" class="hero-video" autoplay muted loop playsinline preload="metadata"
-                poster="{{ asset('assets/imgs/fallback.webp') }}" data-src-mobile="{{ asset('assets/videos/banner-video-mobile.mp4') }}"
-                data-src-desktop="{{ asset('assets/videos/banner-video-desktop.mp4') }}">
-                <img src="{{ asset('assets/imgs/fallback.webp') }}"
+                poster="{{ asset('storage/imgs/fallback.webp') }}" data-src-mobile="{{ asset('storage/videos/banner-video-mobile.mp4') }}"
+                data-src-desktop="{{ asset('storage/videos/banner-video-desktop.mp4') }}">
+                <img src="{{ asset('storage/imgs/fallback.webp') }}"
                     alt="Barcino Atelier - Joyería artesanal barcelonesa con esencia mediterránea"
                     class="hero-fallback">
             </video>
@@ -30,7 +30,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6 mb-4 mb-md-0">
-                    <img src="{{ asset('assets/imgs/casa-batllo-techo.webp') }}"
+                    <img src="{{ asset('storage/imgs/casa-batllo-techo.webp') }}"
                         alt="Detalle arquitectónico de Casa Batlló que inspira las creaciones artesanales de Barcino Atelier"
                         class="img-fluid rounded shadow">
                 </div>
@@ -54,6 +54,7 @@
         <div class="container px-4 px-lg-5 mt-5">
             <h2 class="text-center mb-5">Nuestras Joyas Favoritas</h2>
             <p class="text-center text-muted mb-4">Piezas seleccionadas por nuestros artesanos</p>
+
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 justify-content-center">
 
                 @foreach($featuredProducts as $product)
@@ -86,7 +87,7 @@
                 <h2 class="mb-1">Joyería Sostenible Hecha A Mano</h2>
                 <p class="text-muted mb-0">Materiales éticos y procesos artesanales responsables.</p>
             </div>
-            <img class="img-fluid rounded-3 shadow img-centered" src="{{ asset('assets/imgs/about-us/carousel/carousel2.webp') }}"
+            <img class="img-fluid rounded-3 shadow img-centered" src="{{ asset('storage/imgs/about-us/carousel/carousel2.webp') }}"
                 alt="Proceso artesanal sostenible en el taller de Barcino Atelier con herramientas tradicionales">
             <div class="text-center mt-3">
                 <a href="{{ route('about') }}#nuestro-proceso" class="custom-btn btn-secondary-custom btn-small">Conoce nuestro
@@ -102,12 +103,12 @@
                     <div class="col-12 col-md-5 text-center">
                         @if($limitedEditionCategory && $limitedEditionCategory->image_url)
                             <img class="img-fluid rounded limited-edition-img"
-                                src="{{ asset($limitedEditionCategory->image_url) }}"
+                                src="{{ asset('storage/' . $limitedEditionCategory->image_url) }}"
                                 alt="Colección {{ $limitedEditionCategory->name }}">
                         @else
                             <img class="img-fluid rounded limited-edition-img"
-                                src="{{ asset('assets/imgs/products/limited/limited-picasso.webp') }}"
-                                alt="Colección Edición Limitada Picasso">
+                                src="{{ asset('storage/imgs/products/limited/collar-obelisco-buenos-aires.webp') }}"
+                                alt="Colección Edición Limitada">
                         @endif
                     </div>
                     <div class="col-12 col-md-7 text-center text-md-start">
@@ -126,28 +127,28 @@
             <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-5 image-row">
                 <div class="col">
                     <div class="modernism-image-wrapper">
-                        <img src="{{ asset('assets/imgs/modernism/gaudi-legacy.webp') }}"
+                        <img src="{{ asset('storage/imgs/modernism/gaudi-legacy.webp') }}"
                             alt="Legado arquitectónico de Antoni Gaudí inspirando diseños de joyería contemporánea"
                             class="modernism-image">
                     </div>
                 </div>
                 <div class="col">
                     <div class="modernism-image-wrapper">
-                        <img src="{{ asset('assets/imgs/modernism/modernism1.webp') }}"
+                        <img src="{{ asset('storage/imgs/modernism/modernism1.webp') }}"
                             alt="Detalles arquitectónicos modernistas que inspiran la joyería artesanal de Barcelona"
                             class="modernism-image">
                     </div>
                 </div>
                 <div class="col">
                     <div class="modernism-image-wrapper">
-                        <img src="{{ asset('assets/imgs/modernism/modernism2.webp') }}"
+                        <img src="{{ asset('storage/imgs/modernism/modernism2.webp') }}"
                             alt="Elementos del modernismo catalán reflejados en joyas hechas a mano"
                             class="modernism-image">
                     </div>
                 </div>
                 <div class="col">
                     <div class="modernism-image-wrapper">
-                        <img src="{{ asset('assets/imgs/modernism/modernism3.webp') }}"
+                        <img src="{{ asset('storage/imgs/modernism/modernism3.webp') }}"
                             alt="Formas orgánicas y curvas naturales del modernismo que se reflejan en las joyas artesanales"
                             class="modernism-image">
                     </div>
@@ -179,9 +180,25 @@
         </div>
     </section>
 
+    <!-- Toast de notificación -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        @if(session('success'))
+            <div id="successToast" class="toast custom-success-toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        {{ session('success') }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
+    </div>
+
     <x-footer />
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/products.js') }}"></script>
+    <script src="{{ asset('js/cart-toast.js') }}"></script>
 @endpush

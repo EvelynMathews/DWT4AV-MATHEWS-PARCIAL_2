@@ -11,7 +11,7 @@
          data-fecha-alta="{{ $product->created_at->format('Y-m-d') }}">
 
         <img class="card-img-top card-img-fixed"
-            src="{{ asset($getPrimaryImage()) }}"
+            src="{{ asset('storage/' . $getPrimaryImage()) }}"
             alt="{{ $product->name }}">
 
         <div class="card-body p-4 card-body-fixed">
@@ -27,9 +27,13 @@
 
         <div class="card-footer custom-card-footer">
             <div class="d-grid gap-2 d-md-flex ">
-                <a class="custom-btn btn-outline-custom btn-small btn-flex" href="{{ route('cart') }}">
-                    <i class="bi bi-cart-fill me-1"></i> Agregar
-                </a>
+                <form method="POST" action="{{ route('cart.add', $product->id) }}" class="m-0">
+                    @csrf
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="custom-btn btn-outline-custom btn-small btn-flex">
+                        <i class="bi bi-cart-fill me-1"></i> Agregar
+                    </button>
+                </form>
                 <a class="custom-btn btn-primary-custom btn-small btn-flex"
                     href="{{ route('product', $product->id) }}">Ver detalles</a>
             </div>

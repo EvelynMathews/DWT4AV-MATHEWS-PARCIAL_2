@@ -11,7 +11,7 @@ class PublicProfileController extends Controller
 {
     public function index()
     {
-        $user = auth()->user();
+        $user = auth('web')->user();
 
         if (!$user) {
             return redirect()->route('login');
@@ -24,7 +24,7 @@ class PublicProfileController extends Controller
 
     public function update(ProfileUpdateRequest $request)
     {
-        $user = auth()->user();
+        $user = auth('web')->user();
 
         if (!$user) {
             return redirect()->route('login');
@@ -44,7 +44,7 @@ class PublicProfileController extends Controller
 
     public function updatePassword(PasswordUpdateRequest $request)
     {
-        $user = auth()->user();
+        $user = auth('web')->user();
 
         if (!$user) {
             return redirect()->route('login');

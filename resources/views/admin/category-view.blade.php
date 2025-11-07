@@ -45,7 +45,7 @@
                   <!-- Imagen de la categoría -->
                   <div class="text-center">
                     @if($category->image_url)
-                    <img src="{{ asset($category->image_url) }}"
+                    <img src="{{ asset('storage/' . $category->image_url) }}"
                       alt="Imagen representativa de la categoría {{ $category->name }}"
                       class="img-fluid rounded mb-2" width="250">
                     @else
@@ -133,10 +133,10 @@
                       <td class="mobile-hidden text-center">
                         @php
                           $primaryImage = $product->images->firstWhere('is_primary', true);
-                          $imagePath = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                          $imagePath = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                         @endphp
                         <img class="product-thumb rounded"
-                          src="{{ asset($imagePath) }}"
+                          src="{{ asset('storage/' . $imagePath) }}"
                           alt="{{ $product->name }}"
                           width="40">
                       </td>

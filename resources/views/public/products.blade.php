@@ -38,10 +38,26 @@
         </div>
     </main>
 
+    <!-- Toast de notificación -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        @if(session('success'))
+            <div id="successToast" class="toast custom-success-toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        {{ session('success') }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
+    </div>
+
     <!-- Footer estudiante -->
     <x-footer />
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/products.js') }}"></script>
+    <script src="{{ asset('js/cart-toast.js') }}"></script>
 @endpush

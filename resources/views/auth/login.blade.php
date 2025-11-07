@@ -22,6 +22,13 @@
                                                 <h1 class="custom-h1 text-center font-weight-light my-4">Iniciar Sesión
                                                 </h1>
                                             </div>
+
+                                            @if(session('success'))
+                                                <div class="alert alert-success">
+                                                    {{ session('success') }}
+                                                </div>
+                                            @endif
+
                                             @if($errors->any())
                                                 <div class="alert alert-danger">
                                                     <ul class="mb-0">
@@ -32,7 +39,7 @@
                                                 </div>
                                             @endif
 
-                                            <form method="POST" action="{{ route('login.post') }}">
+                                            <form method="POST" action="{{ route('login.attempt') }}">
                                                 @csrf
                                                 <div class="form-floating mb-3">
                                                     <input class="form-control @error('email') is-invalid @enderror" id="inputEmail" name="email" type="email"
@@ -51,7 +58,7 @@
                                                     @enderror
                                                 </div>
                                                 <div class="form-check mb-3">
-                                                    <input class="form-check-input" id="inputRememberPassword" name="remember"
+                                                    <input class="form-check-input" id="inputRememberPassword" name="rememberMe"
                                                         type="checkbox" value="1">
                                                     <label class="form-check-label" for="inputRememberPassword">Recordar
                                                         contraseña</label>

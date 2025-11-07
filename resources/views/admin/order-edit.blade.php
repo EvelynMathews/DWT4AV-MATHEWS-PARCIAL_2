@@ -86,7 +86,7 @@
                       @foreach($products as $product)
                         @php
                           $primaryImage = $product->images->where('is_primary', true)->first();
-                          $imageUrl = $primaryImage ? asset($primaryImage->image_url) : asset('assets/imgs/products/default.webp');
+                          $imageUrl = $primaryImage ? asset('storage/' . $primaryImage->image_url) : asset('storage/imgs/default.webp');
                           $isOutOfStock = $product->stock_quantity <= 0;
                           $stockBadgeClass = $product->stock_quantity > 10 ? 'bg-success' : ($product->stock_quantity > 0 ? 'bg-warning' : 'bg-danger');
                           $stockText = $product->stock_quantity > 0 ? "Stock: {$product->stock_quantity}" : 'Sin stock';
@@ -137,12 +137,12 @@
                         @forelse($order->items as $item)
                         @php
                           $primaryImage = $item->product->images->where('is_primary', true)->first();
-                          $imageUrl = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                          $imageUrl = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                         @endphp
                         <tr>
                           <td>
                             <div class="d-flex align-items-center gap-3">
-                              <img src="{{ asset($imageUrl) }}"
+                              <img src="{{ asset('storage/' . $imageUrl) }}"
                                 alt="{{ $item->product->name }}" class="product-thumb rounded flex-shrink-0" width="25">
                               <div>
                                 <div class="fw-semibold">{{ $item->product->name }}</div>
@@ -193,11 +193,11 @@
                   @forelse($order->items as $item)
                   @php
                     $primaryImage = $item->product->images->where('is_primary', true)->first();
-                    $imageUrl = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                    $imageUrl = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                   @endphp
                   <div class="border mb-3 p-3 product-card-mobile">
                     <div class="d-flex align-items-start gap-3 mb-3">
-                      <img src="{{ asset($imageUrl) }}"
+                      <img src="{{ asset('storage/' . $imageUrl) }}"
                         class="product-thumb rounded flex-shrink-0" width="50">
                       <div class="flex-grow-1">
                         <h3 class="custom-h3 mb-1">{{ $item->product->name }}</h3>

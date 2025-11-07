@@ -42,10 +42,10 @@
                                 <div class="row align-items-center">
                                     <div class="col-md-3 cart-item-image">
                                         @if($item->product && $item->product->images->isNotEmpty())
-                                            <img src="{{ asset('storage/' . $item->product->images->first()->image_path) }}"
+                                            <img src="{{ asset('storage/' . $item->product->images->first()->image_url) }}"
                                                 alt="{{ $item->product->name }}" class="img-fluid rounded">
                                         @else
-                                            <img src="{{ asset('assets/imgs/placeholder.webp') }}"
+                                            <img src="{{ asset('storage/imgs/fallback.webp') }}"
                                                 alt="Imagen no disponible" class="img-fluid rounded">
                                         @endif
                                     </div>
@@ -129,9 +129,32 @@
         </div>
     </section>
 
+    <!-- Modal de confirmación para eliminar producto -->
+    <div class="modal fade" id="modalDeleteCartItem" tabindex="-1" aria-labelledby="modalDeleteCartItemLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content card-bg">
+                <div class="modal-header border-0">
+                    <h3 class="modal-title" id="modalDeleteCartItemLabel">Eliminar producto del carrito</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Seguro que querés eliminar este producto del carrito?</p>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-light-custom" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="custom-btn btn-secondary-custom" id="confirmModalDeleteCartItem">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     @push('scripts')
     <script>
     document.addEventListener('DOMContentLoaded', function() {
+        let itemIdToDelete = null;
+        const modal = new bootstrap.Modal(document.getElementById('modalDeleteCartItem'));
+        const confirmButton = document.getElementById('confirmModalDeleteCartItem');
+
         const updateCart = async (itemId, action) => {
             const itemCard = document.querySelector(`[data-item-id="${itemId}"]`);
             const quantitySpan = itemCard.querySelector('.item-quantity');
@@ -144,9 +167,8 @@
             }
 
             if (currentQuantity <= 0) {
-                if (confirm('¿Deseas eliminar este producto del carrito?')) {
-                    await removeItem(itemId);
-                }
+                itemIdToDelete = itemId;
+                modal.show();
                 return;
             }
 
@@ -197,6 +219,14 @@
             }
         };
 
+        confirmButton.addEventListener('click', async () => {
+            if (itemIdToDelete) {
+                modal.hide();
+                await removeItem(itemIdToDelete);
+                itemIdToDelete = null;
+            }
+        });
+
         document.querySelectorAll('.btn-increase').forEach(btn => {
             btn.addEventListener('click', () => {
                 updateCart(btn.dataset.itemId, 'increase');
@@ -211,9 +241,8 @@
 
         document.querySelectorAll('.btn-remove').forEach(btn => {
             btn.addEventListener('click', () => {
-                if (confirm('¿Deseas eliminar este producto del carrito?')) {
-                    removeItem(btn.dataset.itemId);
-                }
+                itemIdToDelete = btn.dataset.itemId;
+                modal.show();
             });
         });
     });

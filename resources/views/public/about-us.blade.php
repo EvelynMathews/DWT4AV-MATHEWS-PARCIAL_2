@@ -20,7 +20,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-md-6 mb-4 mb-md-0">
-                    <img src="{{ asset('assets/imgs/about-us/el-born.webp') }}" alt="Interior del taller artesanal Barcino Atelier en el barrio El Born de Barcelona"
+                    <img src="{{ asset('storage/imgs/about-us/el-born.webp') }}" alt="Interior del taller artesanal Barcino Atelier en el barrio El Born de Barcelona"
                         class="img-fluid rounded shadow">
                 </div>
                 <div class="col-md-6">
@@ -118,7 +118,7 @@
                     </p>
                 </div>
                 <div class="col-md-6 order-1 order-md-2 mb-4 mb-md-0">
-                    <img src="{{ asset('assets/imgs/about-us/our-process.webp') }}" alt="Proceso artesanal detallado mostrando las herramientas y técnicas tradicionales de joyería"
+                    <img src="{{ asset('storage/imgs/about-us/our-process.webp') }}" alt="Proceso artesanal detallado mostrando las herramientas y técnicas tradicionales de joyería"
                         class="img-fluid rounded shadow">
                 </div>
             </div>
@@ -138,27 +138,27 @@
                 <div class="carousel-container">
                     <div class="multi-view d-none d-xl-flex justify-content-center align-items-center">
                         <div class="image-wrapper">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel1.webp') }}" class="gallery-img"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel1.webp') }}" class="gallery-img"
                                 alt="Paso 1: Diseño inicial - Bocetos y conceptualización de la joya artesanal" data-index="0">
                         </div>
                         <div class="image-wrapper">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel2.webp') }}" class="gallery-img active"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel2.webp') }}" class="gallery-img active"
                                 alt="Paso 2: Selección de materiales - Elección de metales preciosos y gemas" data-index="1">
                         </div>
                         <div class="image-wrapper">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel3.webp') }}" class="gallery-img"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel3.webp') }}" class="gallery-img"
                                 alt="Paso 3: Forjado del metal - Trabajo artesanal del oro y la plata" data-index="2">
                         </div>
                         <div class="image-wrapper d-none">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel4.webp') }}" class="gallery-img"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel4.webp') }}" class="gallery-img"
                                 alt="Paso 4: Engaste de gemas - Colocación precisa de piedras preciosas" data-index="3">
                         </div>
                         <div class="image-wrapper d-none">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel5.webp') }}" class="gallery-img"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel5.webp') }}" class="gallery-img"
                                 alt="Paso 5: Pulido final - Acabado perfecto con técnicas tradicionales" data-index="4">
                         </div>
                         <div class="image-wrapper d-none">
-                            <img src="{{ asset('assets/imgs/about-us/carousel/carousel6.webp') }}" class="gallery-img"
+                            <img src="{{ asset('storage/imgs/about-us/carousel/carousel6.webp') }}" class="gallery-img"
                                 alt="Paso 6: Producto terminado - Joya artesanal lista para su entrega" data-index="5">
                         </div>
                     </div>
@@ -167,27 +167,27 @@
                         <div class="carousel slide" id="mobileCarousel" data-bs-ride="carousel">
                             <div class="carousel-inner">
                                 <div class="carousel-item active">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel1.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel1.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 1: Diseño inicial - Bocetos y conceptualización de la joya artesanal">
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel2.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel2.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 2: Selección de materiales - Elección de metales preciosos y gemas">
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel3.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel3.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 3: Forjado del metal - Trabajo artesanal del oro y la plata">
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel4.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel4.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 4: Engaste de gemas - Colocación precisa de piedras preciosas">
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel5.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel5.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 5: Pulido final - Acabado perfecto con técnicas tradicionales">
                                 </div>
                                 <div class="carousel-item">
-                                    <img src="{{ asset('assets/imgs/about-us/carousel/carousel6.webp') }}"
+                                    <img src="{{ asset('storage/imgs/about-us/carousel/carousel6.webp') }}"
                                         class="d-block w-100 rounded shadow" alt="Paso 6: Producto terminado - Joya artesanal lista para su entrega">
                                 </div>
                             </div>

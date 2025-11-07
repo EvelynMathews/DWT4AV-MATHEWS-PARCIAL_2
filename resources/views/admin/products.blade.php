@@ -83,7 +83,7 @@
                 @forelse($products as $product)
                   @php
                     $primaryImage = $product->images->where('is_primary', true)->first();
-                    $imageUrl = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                    $imageUrl = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                   @endphp
                   <tr>
                     <td>
@@ -93,7 +93,7 @@
                       </div>
                     </td>
                     <td class="mobile-hidden text-center">
-                      <img class="product-thumb rounded" src="{{ asset($imageUrl) }}" alt="{{ $product->name }}" width="40">
+                      <img class="product-thumb rounded" src="{{ asset('storage/' . $imageUrl) }}" alt="{{ $product->name }}" width="40">
                     </td>
                     <td class="mobile-hidden">{{ $product->sku }}</td>
                     <td class="mobile-hidden"><span class="badge badge-custom-secondary">{{ $product->category->name }}</span></td>

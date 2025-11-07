@@ -33,6 +33,6 @@ class ProductCard extends Component
     public function getPrimaryImage()
     {
         $primaryImage = $this->product->images->where('is_primary', true)->first();
-        return $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+        return $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
     }
 }

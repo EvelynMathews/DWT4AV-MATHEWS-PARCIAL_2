@@ -102,9 +102,9 @@
                   <h3 class="mb-3">Imagen principal</h3>
                   <div class="text-center">
                     @if($primaryImage)
-                      <img src="{{ asset($primaryImage->image_url) }}" alt="{{ $product->name }} - Imagen principal" class="img-fluid rounded mb-2 product-edit-image">
+                      <img src="{{ asset('storage/' . $primaryImage->image_url) }}" alt="{{ $product->name }} - Imagen principal" class="img-fluid rounded mb-2 product-edit-image">
                     @else
-                      <img src="{{ asset('assets/imgs/products/default.webp') }}" alt="{{ $product->name }} - Sin imagen" class="img-fluid rounded mb-2 product-edit-image">
+                      <img src="{{ asset('storage/imgs/default.webp') }}" alt="{{ $product->name }} - Sin imagen" class="img-fluid rounded mb-2 product-edit-image">
                     @endif
                   </div>
                   @if($primaryImage)
@@ -124,7 +124,7 @@
                     @foreach($otherImages as $index => $image)
                     <div class="col-md-6 mb-3">
                       <div class="text-center">
-                        <img src="{{ asset($image->image_url) }}" alt="{{ $image->alt_text ?? $product->name }}" class="img-fluid rounded mb-2 product-edit-image">
+                        <img src="{{ asset('storage/' . $image->image_url) }}" alt="{{ $image->alt_text ?? $product->name }}" class="img-fluid rounded mb-2 product-edit-image">
                         <div class="d-flex justify-content-center gap-2 mb-2">
                           <button type="button" class="custom-btn btn-danger-custom btn-sm btn-delete-image"
                             data-image-id="{{ $image->id }}"

@@ -87,7 +87,7 @@
                       @foreach($products as $product)
                         @php
                           $primaryImage = $product->images->where('is_primary', true)->first();
-                          $imageUrl = $primaryImage ? asset($primaryImage->image_url) : asset('assets/imgs/products/default.webp');
+                          $imageUrl = $primaryImage ? asset('storage/' . $primaryImage->image_url) : asset('storage/imgs/default.webp');
                           $isOutOfStock = $product->stock_quantity <= 0;
                           $stockBadgeClass = $product->stock_quantity > 10 ? 'bg-success' : ($product->stock_quantity > 0 ? 'bg-warning' : 'bg-danger');
                           $stockText = $product->stock_quantity > 0 ? "Stock: {$product->stock_quantity}" : 'Sin stock';

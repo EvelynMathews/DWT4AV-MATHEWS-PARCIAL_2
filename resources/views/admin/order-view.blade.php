@@ -82,12 +82,12 @@
                       @foreach($order->items as $item)
                       @php
                         $primaryImage = $item->product->images->where('is_primary', true)->first();
-                        $imageUrl = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                        $imageUrl = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                       @endphp
                       <tr>
                         <td>
                           <div class="d-flex align-items-center gap-3">
-                            <img src="{{ asset($imageUrl) }}"
+                            <img src="{{ asset('storage/' . $imageUrl) }}"
                               alt="{{ $item->name }}" width="25" class="rounded">
                             <div>
                               <div class="fw-semibold">{{ $item->name }}</div>
@@ -109,11 +109,11 @@
                 @foreach($order->items as $item)
                 @php
                   $primaryImage = $item->product->images->where('is_primary', true)->first();
-                  $imageUrl = $primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp';
+                  $imageUrl = $primaryImage ? $primaryImage->image_url : 'imgs/default.webp';
                 @endphp
                 <div class="border mb-3 p-3 product-card-mobile">
                   <div class="d-flex align-items-start gap-3 mb-3">
-                    <img src="{{ asset($imageUrl) }}"
+                    <img src="{{ asset('storage/' . $imageUrl) }}"
                       class="product-thumb rounded flex-shrink-0" width="50">
                     <div class="flex-grow-1">
                       <h3 class="custom-h3 mb-1">{{ $item->name }}</h3>

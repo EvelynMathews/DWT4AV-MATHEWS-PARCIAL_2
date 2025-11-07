@@ -86,7 +86,7 @@
                   <h3 class="mb-3">Imagen actual</h3>
                   <div class="text-center">
                     @if($category->image_url)
-                    <img src="{{ asset($category->image_url) }}"
+                    <img src="{{ asset('storage/' . $category->image_url) }}"
                       alt="Imagen representativa de la categoría {{ $category->name }}"
                       class="img-fluid rounded mb-2" width="150">
                     <div class="d-flex justify-content-center gap-2 mb-2">

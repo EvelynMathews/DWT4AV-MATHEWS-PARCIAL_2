@@ -7,25 +7,28 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
+// Guards separados: 'web' para clientes, 'admin' para administradores https://laravel.com/docs/12.x/authentication
 class AuthController extends Controller
 {
     public function showLogin()
     {
-        if (auth()->check()) {
+        if (Auth::guard('web')->check()) {
             return redirect()->route('profile');
         }
 
-        return view('public.login');
+        return view('auth.login');
     }
 
     public function login(Request $request)
     {
         $credentials = $request->validate([
             'email' => 'required|email',
-            'password' => 'required',
+            'password' => 'required|string',
         ]);
 
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
+        $recuerdame = $request->boolean('rememberMe');
+
+        if (Auth::guard('web')->attempt($credentials, $recuerdame)) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('profile'));
@@ -33,16 +36,16 @@ class AuthController extends Controller
 
         return back()->withErrors([
             'email' => 'Las credenciales no coinciden con nuestros registros.',
-        ])->withInput($request->only('email'));
+        ])->onlyInput('email');
     }
 
     public function showRegister()
     {
-        if (auth()->check()) {
+        if (Auth::guard('web')->check()) {
             return redirect()->route('profile');
         }
 
-        return view('public.register');
+        return view('auth.register');
     }
 
     public function register(Request $request)
@@ -63,7 +66,7 @@ class AuthController extends Controller
             'password.confirmed' => 'Las contraseñas no coinciden',
         ]);
 
-        $user = User::create([
+        User::create([
             'first_name' => $validated['first_name'],
             'last_name' => $validated['last_name'],
             'email' => $validated['email'],
@@ -72,18 +75,64 @@ class AuthController extends Controller
             'status' => 'Activo',
         ]);
 
-        Auth::login($user);
+        return redirect()->route('login')->with('success', 'Cuenta creada exitosamente. Por favor inicia sesión.');
+    }
 
-        return redirect()->route('profile')->with('success', 'Cuenta creada exitosamente');
+    public function showAdminLogin()
+    {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return view('auth.admin.login');
+    }
+
+    public function adminLogin(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
+
+        $recuerdame = $request->boolean('rememberMe');
+
+        if (Auth::guard('admin')->attempt($credentials, $recuerdame)) {
+            $user = Auth::guard('admin')->user();
+
+            if ($user->role !== 'admin') {
+                Auth::guard('admin')->logout();
+                return back()->withErrors([
+                    'email' => 'No tienes permisos para acceder al panel de administración.',
+                ])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
+        return back()->withErrors([
+            'email' => 'Las credenciales no coinciden con nuestros registros.',
+        ])->onlyInput('email');
     }
 
     public function logout(Request $request)
     {
-        Auth::logout();
+        $isAdmin = Auth::guard('admin')->check();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        if ($isAdmin) {
+            Auth::guard('admin')->logout();
+        } else {
+            Auth::guard('web')->logout();
+        }
 
-        return redirect()->route('home');
+        // Manejo seguro de sesión expirada: si la sesión ya no existe, no falla
+        try {
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+        } catch (\Exception) {
+            // Si la sesión ya expiró solo sigo con el redirect
+        }
+
+        return $isAdmin ? redirect()->route('admin.login') : redirect()->route('home');
     }
 }

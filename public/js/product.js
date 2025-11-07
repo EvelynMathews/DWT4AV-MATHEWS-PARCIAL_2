@@ -24,6 +24,7 @@ function initProductImageGallery() {
 function initQuantityControls() {
     const quantityValue = document.querySelector('.quantity-value');
     const quantityBtns = document.querySelectorAll('.quantity-btn');
+    const quantityInput = document.getElementById('quantity-input');
 
     if (!quantityValue || quantityBtns.length === 0) return;
 
@@ -41,6 +42,9 @@ function initQuantityControls() {
             }
             quantityValue.textContent = quantity;
             quantityValue.dataset.quantity = quantity;
+            if (quantityInput) {
+                quantityInput.value = quantity;
+            }
         });
     });
 }

@@ -15,7 +15,7 @@
                     <!-- Imagen principal -->
                     <div class="product-image-container mb-3">
                         <img id="mainProductImage" class="card-img-top"
-                             src="{{ asset($primaryImage ? $primaryImage->image_url : 'assets/imgs/products/default.webp') }}"
+                             src="{{ asset('storage/' . ($primaryImage ? $primaryImage->image_url : 'imgs/default.webp')) }}"
                              alt="{{ $product->name }}">
                     </div>
 
@@ -24,9 +24,9 @@
                         <div class="product-thumbnail-gallery d-flex gap-2 justify-content-center">
                             @foreach($images as $index => $image)
                                 <img class="product-thumbnail {{ $image->is_primary ? 'active' : '' }}"
-                                     src="{{ asset($image->image_url) }}"
+                                     src="{{ asset('storage/' . $image->image_url) }}"
                                      alt="{{ $image->alt_text ?? $product->name }}"
-                                     data-main-image="{{ asset($image->image_url) }}">
+                                     data-main-image="{{ asset('storage/' . $image->image_url) }}">
                             @endforeach
                         </div>
                     @endif
@@ -51,28 +51,29 @@
                         </div>
                     @endif
 
-                    <div class="d-flex flex-column align-items-start gap-3" data-max-stock="{{ $product->stock_quantity }}">
-                        <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
-                            <label  class="form-label mb-0">Cantidad:</label>
-                            <div class="quantity-controls d-flex align-items-center">
-                                <button type="button" class="custom-btn btn-outline-custom btn-small quantity-btn" data-action="decrease" aria-label="Reducir cantidad">
-                                    <i class="bi bi-dash"></i>
-                                </button>
-                                <span class="mx-2 fw-bold quantity-value" data-quantity="1">1</span>
-                                <button type="button" class="custom-btn btn-outline-custom btn-small quantity-btn" data-action="increase" aria-label="Aumentar cantidad">
-                                    <i class="bi bi-plus"></i>
+                    <form method="POST" action="{{ route('cart.add', $product->id) }}">
+                        @csrf
+                        <div class="d-flex flex-column align-items-start gap-3" data-max-stock="{{ $product->stock_quantity }}">
+                            <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-2">
+                                <label  class="form-label mb-0">Cantidad:</label>
+                                <div class="quantity-controls d-flex align-items-center">
+                                    <button type="button" class="custom-btn btn-outline-custom btn-small quantity-btn" data-action="decrease" aria-label="Reducir cantidad">
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+                                    <input type="hidden" name="quantity" id="quantity-input" value="1">
+                                    <span class="mx-2 fw-bold quantity-value" data-quantity="1">1</span>
+                                    <button type="button" class="custom-btn btn-outline-custom btn-small quantity-btn" data-action="increase" aria-label="Aumentar cantidad">
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="product-action-buttons">
+                                <button type="submit" class="custom-btn btn-outline-custom btn-product">
+                                    <i class="bi bi-cart-fill me-1"></i> Agregar
                                 </button>
                             </div>
                         </div>
-                        <div class="product-action-buttons">
-                            <button type="button" class="custom-btn btn-outline-custom btn-product" id="add-to-cart-btn" data-product-id="{{ $product->id }}">
-                                <i class="bi bi-cart-fill me-1"></i> Agregar
-                            </button>
-                            <button type="button" class="custom-btn btn-primary-custom btn-product" id="buy-now-btn" data-product-id="{{ $product->id }}" data-checkout-url="{{ route('checkout') }}">
-                                Comprar
-                            </button>
-                        </div>
-                    </div>
+                    </form>
 
                     <!-- Información adicional del producto -->
                     <div class="mt-4">
@@ -116,10 +117,26 @@
         </section>
     @endif
 
+    <!-- Toast de notificación -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+        @if(session('success'))
+            <div id="successToast" class="toast custom-success-toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        {{ session('success') }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
+    </div>
+
     <!-- Footer estudiante -->
     <x-footer />
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/product.js') }}"></script>
+    <script src="{{ asset('js/cart-toast.js') }}"></script>
 @endpush

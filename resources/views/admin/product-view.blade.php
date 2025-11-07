@@ -52,9 +52,9 @@
                     <h3 class="mb-3">Imagen principal</h3>
                     <div class="text-center">
                       @if($primaryImage)
-                        <img src="{{ asset($primaryImage->image_url) }}" alt="{{ $product->name }} - Imagen principal" class="img-fluid rounded mb-2" width="200">
+                        <img src="{{ asset('storage/' . $primaryImage->image_url) }}" alt="{{ $product->name }} - Imagen principal" class="img-fluid rounded mb-2" width="200">
                       @else
-                        <img src="{{ asset('assets/imgs/products/default.webp') }}" alt="{{ $product->name }} - Sin imagen" class="img-fluid rounded mb-2" width="200">
+                        <img src="{{ asset('storage/imgs/default.webp') }}" alt="{{ $product->name }} - Sin imagen" class="img-fluid rounded mb-2" width="200">
                       @endif
                     </div>
                   </div>
@@ -68,7 +68,7 @@
                       @foreach($otherImages as $image)
                       <div class="col-6 mb-3">
                         <div class="text-center">
-                          <img src="{{ asset($image->image_url) }}" alt="{{ $image->alt_text ?? $product->name }}" class="img-fluid rounded mb-2" width="100">
+                          <img src="{{ asset('storage/' . $image->image_url) }}" alt="{{ $image->alt_text ?? $product->name }}" class="img-fluid rounded mb-2" width="100">
                         </div>
                       </div>
                       @endforeach
